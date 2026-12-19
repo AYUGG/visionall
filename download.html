@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Downloads – VisionAll</title>
+<style>
+  :root { --accent:#0a6ed1; --dark:#15202b; --light:#f7f9fb; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"Segoe UI", Arial, sans-serif; color:var(--dark); background:#fff; line-height:1.6; }
+  header { background:var(--dark); color:#fff; padding:14px 24px; display:flex; justify-content:space-between; align-items:center; }
+  .logo { font-size:1.3rem; font-weight:700; color:#fff; text-decoration:none; }
+  .logo span { color:#4cc3ff; }
+  nav a { color:#cdd9e5; text-decoration:none; margin-left:18px; font-size:.95rem; }
+  main { max-width:640px; margin:0 auto; padding:56px 24px; }
+  h1 { font-size:1.8rem; margin-bottom:10px; }
+  .sub { color:#5b6b7b; margin-bottom:32px; }
+  .card { background:var(--light); border-radius:12px; padding:32px; }
+  label { display:block; font-weight:600; margin:16px 0 6px; font-size:.95rem; }
+  input { width:100%; padding:12px 14px; border:1px solid #c6d2de; border-radius:8px; font-size:1rem; }
+  .btn { display:inline-block; background:var(--accent); color:#fff; padding:12px 32px; border-radius:8px; border:none; font-size:1rem; font-weight:600; cursor:pointer; margin-top:22px; text-decoration:none; }
+  .btn:hover { background:#0859ab; }
+  .err { color:#c0392b; margin-top:14px; display:none; }
+  .ok { display:none; margin-top:22px; }
+  .ok a.dl { display:block; background:var(--accent); color:#fff; text-decoration:none; padding:14px; border-radius:8px; margin:10px 0; font-weight:600; text-align:center; }
+  .ok a.dl:hover { background:#0859ab; }
+  .hint { font-size:.85rem; color:#7a8a99; margin-top:10px; }
+  footer { background:var(--dark); color:#9fb3c8; text-align:center; padding:28px 24px; font-size:.9rem; }
+  footer a { color:#cdd9e5; margin:0 8px; }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">Vision<span>All</span></a>
+  <nav><a href="index.html">Home</a><a href="mailto:2567373638@qq.com">Contact</a></nav>
+</header>
+<main>
+  <h1>Download your purchase</h1>
+  <p class="sub">Enter your Paddle order number (from your receipt email, starts with <code>txn_</code>) and the email you paid with. Each link works once and expires in 15 minutes.</p>
+  <div class="card">
+    <label for="txn">Order number 订单号</label>
+    <input id="txn" placeholder="txn_..." autocomplete="off">
+    <label for="email">Purchase email 购买邮箱</label>
+    <input id="email" type="email" placeholder="you@example.com" autocomplete="off">
+    <button class="btn" id="claimBtn" onclick="claim()">Get download links 获取下载链接</button>
+    <p class="err" id="err"></p>
+    <div class="ok" id="ok">
+      <a class="dl" id="appLink" href="#">⬇ VisionAll Application 安装包</a>
+      <a class="dl" id="srcLink" href="#">⬇ VisionAll Source Code 源码包</a>
+      <p class="hint">Each file has its own one-time link. If a link expires, come back and claim again.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <p>
+    <a href="terms.html">Terms of Service</a> ·
+    <a href="privacy.html">Privacy Policy</a> ·
+    <a href="refund.html">Refund Policy</a> ·
+    <a href="mailto:2567373638@qq.com">2567373638@qq.com</a>
+  </p>
+  <p style="margin-top:10px">© 2026 VisionAll. All rights reserved.</p>
+</footer>
+<script>
+  // Replace with your Cloudflare Worker URL after deployment
+  var WORKER_URL = "https://visionall-download.SUBDOMAIN.workers.dev";
+
+  var params = new URLSearchParams(location.search);
+  if (params.get("txn")) document.getElementById("txn").value = params.get("txn");
+
+  function claim() {
+    var btn = document.getElementById("claimBtn");
+    var err = document.getElementById("err");
+    var ok = document.getElementById("ok");
+    err.style.display = "none"; ok.style.display = "none";
+    btn.disabled = true; btn.textContent = "Verifying…";
+    fetch(WORKER_URL + "/api/claim", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ txn: document.getElementById("txn").value, email: document.getElementById("email").value })
+    })
+    .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); })
+    .then(function (res) {
+      if (res.status === 200 && res.j.app_url) {
+        document.getElementById("appLink").href = res.j.app_url;
+        document.getElementById("srcLink").href = res.j.src_url;
+        ok.style.display = "block";
+      } else {
+        err.textContent = res.j.error || ("验证失败 (" + res.status + ")");
+        err.style.display = "block";
+      }
+    })
+    .catch(function () { err.textContent = "网络错误，请稍后重试"; err.style.display = "block"; })
+    .finally(function () { btn.disabled = false; btn.textContent = "Get download links 获取下载链接"; });
+  }
+  if (params.get("txn") && params.get("email")) claim();
+</script>
+</body>
+</html>
