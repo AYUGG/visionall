@@ -8,7 +8,14 @@
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>
   window.addEventListener("load", function () {
-    Paddle.Initialize({ token: "live_41d55f506591089bce097eaaedd" });
+    Paddle.Initialize({
+      token: "live_41d55f506591089bce097eaaedd",
+      eventCallback: function (event) {
+        if (event && event.name === "checkout.completed" && event.data && event.data.transactionId) {
+          window.location.href = "download.html?txn=" + encodeURIComponent(event.data.transactionId);
+        }
+      }
+    });
     document.querySelectorAll(".buy-btn").forEach(function (btn) {
       btn.addEventListener("click", function (e) {
         e.preventDefault();
@@ -62,6 +69,7 @@
     <a href="#how">How it works</a>
     <a href="#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
+    <a href="download.html">Downloads</a>
     <a href="mailto:2567373638@qq.com">Contact</a>
   </nav>
 </header>
