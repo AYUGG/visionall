@@ -4,7 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VisionAll – Unlock VisionMaster Encryption</title>
-<meta name="description" content="VisionAll is a lightweight utility that removes VisionMaster encryption, letting your machine vision projects run freely. One-time license, instant delivery.">
+<meta name="description" content="VisionAll is a lightweight utility that removes VisionMaster encryption, letting your machine vision projects run freely. One-time payment, instant download, source code included.">
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+  window.addEventListener("load", function () {
+    Paddle.Initialize({ token: "live_41d55f506591089bce097eaaedd" });
+    document.querySelectorAll(".buy-btn").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        Paddle.Checkout.open({ items: [{ priceId: "pri_01ma69pnmwq5g4h5hmpxq8gjwx", quantity: 1 }] });
+      });
+    });
+  });
+</script>
 <style>
   :root { --accent:#0a6ed1; --dark:#15202b; --light:#f7f9fb; }
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -17,7 +29,7 @@
   .hero { background:linear-gradient(135deg,var(--dark) 0%,#1d3a5f 100%); color:#fff; text-align:center; padding:90px 24px 70px; }
   .hero h1 { font-size:2.6rem; margin-bottom:16px; }
   .hero p { max-width:640px; margin:0 auto 32px; font-size:1.15rem; color:#cdd9e5; }
-  .btn { display:inline-block; background:var(--accent); color:#fff; padding:14px 36px; border-radius:8px; text-decoration:none; font-size:1.05rem; font-weight:600; }
+  .btn { display:inline-block; background:var(--accent); color:#fff; padding:14px 36px; border-radius:8px; text-decoration:none; font-size:1.05rem; font-weight:600; cursor:pointer; border:none; }
   .btn:hover { background:#0859ab; }
   .note { margin-top:12px; font-size:.85rem; color:#9fb3c8; }
   section { max-width:960px; margin:0 auto; padding:64px 24px; }
@@ -29,10 +41,10 @@
   .price-box { text-align:center; background:var(--light); border-radius:12px; padding:48px 24px; }
   .price { font-size:3rem; font-weight:700; color:var(--accent); }
   .price small { font-size:1rem; color:#5b6b7b; font-weight:400; }
-  ul.checks { list-style:none; max-width:360px; margin:20px auto; text-align:left; }
+  ul.checks { list-style:none; max-width:400px; margin:20px auto; text-align:left; }
   ul.checks li { padding:6px 0 6px 28px; position:relative; }
-  ul.checks li::before { content:"✔"; position:absolute; left:0; color:var(--accent); font-weight:700; }
-  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:24px; counter-reset:s; }
+  ul.checks li::before { content:"\2714"; position:absolute; left:0; color:var(--accent); font-weight:700; }
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:24px; }
   .step { text-align:center; padding:20px; }
   .step .num { width:44px; height:44px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; display:inline-flex; align-items:center; justify-content:center; margin-bottom:12px; font-size:1.2rem; }
   footer { background:var(--dark); color:#9fb3c8; text-align:center; padding:32px 24px; font-size:.9rem; }
@@ -56,9 +68,9 @@
 
 <div class="hero">
   <h1>Remove VisionMaster Encryption in Minutes</h1>
-  <p>VisionAll is a lightweight utility that clears the encryption protection of VisionMaster, so your machine vision projects start up fast and run without restrictions — no technical skills required.</p>
-  <a class="btn" href="#pricing">Buy Now – $19.99</a>
-  <div class="note">One-time payment · Instant license delivery · Free email support</div>
+  <p>VisionAll is a lightweight utility that clears the encryption protection of VisionMaster, so your machine vision projects start up fast and run without restrictions — no technical skills required. Full source code included.</p>
+  <a class="btn buy-btn" href="#pricing">Buy Now – $9.99</a>
+  <div class="note">One-time payment · Instant download · Source code included · Free email support</div>
 </div>
 
 <section id="features">
@@ -67,7 +79,7 @@
     <div class="card"><h3>⚡ One-Click Operation</h3><p>Run VisionAll, follow the on-screen prompts, and the encryption is removed. The whole process usually takes less than 5 minutes.</p></div>
     <div class="card"><h3>🔒 Keeps Your Projects Intact</h3><p>VisionAll works on the protection layer only — your existing VisionMaster solutions, process flows and parameters stay unchanged.</p></div>
     <div class="card"><h3>💻 Built for Industrial PCs</h3><p>Works on standard Windows 10 / 11 (64-bit) machines, including offline industrial PCs commonly used on production lines.</p></div>
-    <div class="card"><h3>🛠 Stable & Tested</h3><p>Tested against multiple VisionMaster versions. Free updates keep VisionAll compatible as new VisionMaster releases arrive.</p></div>
+    <div class="card"><h3>📦 Source Code Included</h3><p>Your purchase includes the full VisionAll source code — study it, modify it, and rebuild it for your own environment.</p></div>
   </div>
 </section>
 
@@ -75,23 +87,23 @@
   <h2>How it works</h2>
   <div class="steps">
     <div class="step"><div class="num">1</div><b>Purchase</b><p>Pay securely with credit card or PayPal via our checkout. Prices include all taxes.</p></div>
-    <div class="step"><div class="num">2</div><b>Download</b><p>Receive your license key and download link by email instantly after payment.</p></div>
-    <div class="step"><div class="num">3</div><b>Run</b><p>Launch VisionAll on your machine and follow the prompts. Done — VisionMaster runs without encryption.</p></div>
+    <div class="step"><div class="num">2</div><b>Download</b><p>Get your instant download link by email right after payment — the full app plus source code.</p></div>
+    <div class="step"><div class="num">3</div><b>Run</b><p>Install VisionAll on your machine and follow the prompts. Done — VisionMaster runs without encryption.</p></div>
   </div>
 </section>
 
 <section id="pricing">
   <h2>Simple Pricing</h2>
   <div class="price-box">
-    <div class="price">$19.99 <small>/ one-time license</small></div>
+    <div class="price">$9.99 <small>/ one-time purchase</small></div>
     <ul class="checks">
-      <li>1 machine license</li>
-      <li>Instant delivery by email</li>
+      <li>VisionAll app + full source code</li>
+      <li>Instant download after checkout</li>
       <li>Free product updates</li>
       <li>Email support</li>
       <li>14-day money-back guarantee</li>
     </ul>
-    <a class="btn" href="mailto:2567373638@qq.com?subject=Purchase%20VisionAll">Buy Now</a>
+    <a class="btn buy-btn" href="#" >Buy Now</a>
   </div>
   <p class="disclaimer">VisionAll is an independent third-party utility. It is not affiliated with, sponsored, or endorsed by Hikrobot. "VisionMaster" is a trademark of its respective owner and is used here for compatibility description only.</p>
 </section>
@@ -100,8 +112,8 @@
   <h2>FAQ</h2>
   <div class="faq-item"><b>Which VisionMaster versions are supported?</b><p>VisionAll supports the mainstream VisionMaster releases on Windows 10/11 64-bit. Contact us before purchase if you need a specific version.</p></div>
   <div class="faq-item"><b>Will it affect my existing projects?</b><p>No. VisionAll only handles the encryption layer; your solutions and parameters are left untouched.</p></div>
-  <div class="faq-item"><b>Does the PC need internet access?</b><p>Purchase and activation require internet once. After that, VisionAll works on offline machines.</p></div>
-  <div class="faq-item"><b>Can I move the license to another PC?</b><p>Yes, each license can be transferred to a new machine — just contact support.</p></div>
+  <div class="faq-item"><b>Does the PC need internet access?</b><p>Purchase and download require internet. After installation, VisionAll works on offline machines.</p></div>
+  <div class="faq-item"><b>What can I do with the source code?</b><p>You may modify and rebuild it for your own use. Please don't redistribute, publish, or resell the source or derivative builds.</p></div>
 </section>
 
 <footer>
